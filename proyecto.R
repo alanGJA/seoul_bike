@@ -43,7 +43,7 @@ summary(bike)
 
 # === 1. Correlación ===
 options(repr.plot.width=12, repr.plot.height=12)
-par(bg = "white") ### fondo blanco
+par(mfrow = c(1, 1), bg = "white") ### fondo blanco
 
 mat = cor(bike[, 1:10]) ### solo variables numericas
 corrplot(mat, method="number")
@@ -68,7 +68,7 @@ a1 <- eig$vectors[, 1] ### direccion de y1
 a2 <- eig$vectors[, 2] ### direccion de y2
 
 options(repr.plot.width=8, repr.plot.height=8)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(X2$Temperature, X2$Dew, col = "gray", asp = 1,
      xlab = "Temperatura (°C)", ylab = "Punto de rocío (°C)",
      main = "Componentes principales de Temperature y Dew")
@@ -164,7 +164,7 @@ RSE
 1 - RSS/sum((y - mean(y))^2) ### R^2
 
 options(repr.plot.width=10, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(bike$Temperature, bike$Bikes, col = "gray",
      xlab = "Temperatura (°C)", ylab = "Bicicletas rentadas por hora",
      main = "Regresión lineal simple") ## grafica de Temperature vs. Bikes
@@ -175,7 +175,7 @@ par(mfrow = c(2, 2), bg = "white")
 plot(lm.fit) ### graficas de diagnostico
 
 options(repr.plot.width=10, repr.plot.height=6)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(hatvalues(lm.fit), ylab = "Leverage") ### leverage de cada observacion
 
 i <- which.max(hatvalues(lm.fit)) ### observacion con mayor leverage
@@ -225,7 +225,7 @@ summary(lm.fit)
 confint(lm.fit) ## intervalos con el 95% de confianza
 
 options(repr.plot.width=10, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(bike$Temperature, bike$Bikes, col = "gray",
      xlab = "Temperatura (°C)", ylab = "Bicicletas rentadas por hora")
 abline(coef(lm.fit)[1], coef(lm.fit)[2], lwd = 3, col = "red")
@@ -244,7 +244,7 @@ confint(lm.fit)
 b <- coef(lm.fit)
 
 options(repr.plot.width=10, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(bike$Temperature, bike$Bikes, col = "gray",
      xlab = "Temperatura (°C)", ylab = "Bicicletas rentadas por hora")
 abline(b[1], b[2], lwd = 3, col = 1)               ### Winter
@@ -267,7 +267,7 @@ plot(lm.fit)
 lm.fit <- lm(Bikes ~ Temperature + Hour, data = bike)
 
 options(repr.plot.width=10, repr.plot.height=6)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(fitted(lm.fit), resid(lm.fit), xlab='Ajuste', ylab='Residuos', col = "gray") ### ajuste vs residuos
 abline(0,0)
 
@@ -294,7 +294,7 @@ e <- resid(lm.fit)
 seguida <- diff(tiempo) == 1 ### pares de horas consecutivas
 
 options(repr.plot.width=8, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(e[-length(e)][seguida], e[-1][seguida], col = "gray",
      xlab = "Residuo de la hora anterior", ylab = "Residuo de la hora")
 
@@ -341,7 +341,7 @@ y3 <- coef(lm.fit2)[1] + coef(lm.fit2)[2]*x + coef(lm.fit2)[3]*x^2 + coef(lm.fit
 y5 <- coef(lm.fit3)[1] + coef(lm.fit3)[2]*x + coef(lm.fit3)[3]*x^2 + coef(lm.fit3)[4]*x^3 + coef(lm.fit3)[5]*x^4 + coef(lm.fit3)[6]*x^5
 
 options(repr.plot.width=10, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(bike$Temperature, bike$Bikes, col = "gray", main = "Regresión polinomial con Temperature",
      xlab = "Temperatura (°C)", ylab = "Bicicletas rentadas por hora")
 lines(x, y2, lwd=3, col="red")
@@ -392,7 +392,7 @@ for (i in 1:10) {
 cv.error.dia
 
 options(repr.plot.width=10, repr.plot.height=6)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(cv.error, type='b', col='blue', xlab = "Grado del polinomio", ylab = "MSE de validación cruzada",
      ylim = range(c(cv.error, cv.error.dia)))
 lines(cv.error.dia, type='b', col='red')
@@ -412,7 +412,7 @@ fit <- lm(Bikes ~ bs(Temperature, knots = c(3, 13.5, 22.7)), data = bike)
 pred <- predict(fit, newdata = list(Temperature = temp.grid), se = T) ### incluye el calculo de los errores estandar
 
 options(repr.plot.width=10, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(bike$Temperature, bike$Bikes, col = "gray", main = "Spline cúbico con Temperature",
      xlab = "Temperatura (°C)", ylab = "Bicicletas rentadas por hora")
 lines(temp.grid, pred$fit, lwd = 2)
@@ -426,7 +426,7 @@ max(pred$fit)
 summary(fit)$r.squared
 
 options(repr.plot.width=10, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(bike$Temperature, bike$Bikes, cex = .5, col = "darkgrey",
      xlab = "Temperatura (°C)", ylab = "Bicicletas rentadas por hora")
 title("Smoothing Spline")
@@ -475,7 +475,7 @@ y.kernel <- k.gauss(temp.grid, xk, sigma) %*% alpha ### y(x) = sum alpha_i k(x, 
 spline.fit <- lm(Bikes ~ bs(Temperature, knots = c(3, 13.5, 22.7)), data = bike)
 
 options(repr.plot.width=10, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(bike$Temperature, bike$Bikes, col = "gray", main = "Ridge con kernel gaussiano",
      xlab = "Temperatura (°C)", ylab = "Bicicletas rentadas por hora")
 lines(temp.grid, y.kernel, lwd = 3, col = "red")
@@ -505,7 +505,7 @@ y3 <- coef(lm.fit2)[1] + coef(lm.fit2)[2]*x + coef(lm.fit2)[3]*x^2 + coef(lm.fit
 y5 <- coef(lm.fit3)[1] + coef(lm.fit3)[2]*x + coef(lm.fit3)[3]*x^2 + coef(lm.fit3)[4]*x^3 + coef(lm.fit3)[5]*x^4 + coef(lm.fit3)[6]*x^5
 
 options(repr.plot.width=10, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(bike$Hour, bike$Bikes, col = "gray", main = "Regresión polinomial con Hour",
      xlab = "Hora", ylab = "Bicicletas rentadas por hora")
 points(0:23, media.hora, pch = 19)
@@ -525,7 +525,7 @@ col.set <- c("red", "blue", "magenta")
 r2 <- rep(0, 3)
 
 options(repr.plot.width=10, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(bike$Hour, bike$Bikes, col = "gray", main = "Base de Fourier para Hour",
      xlab = "Hora", ylab = "Bicicletas rentadas por hora")
 points(0:23, media.hora, pch = 19)
@@ -581,7 +581,7 @@ hour.grid <- seq(from = 0, to = 23, by = 0.1)
 pred <- predict(fit, newdata = list(Hour = hour.grid), se = T)
 
 options(repr.plot.width=10, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(bike$Hour, bike$Bikes, col = "gray", main = "Spline cúbico con Hour",
      xlab = "Hora", ylab = "Bicicletas rentadas por hora")
 points(0:23, media.hora, pch = 19)
@@ -638,7 +638,7 @@ k.cp
 k.bic
 
 options(repr.plot.width=12, repr.plot.height=8)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(regfit.full, scale = "bic")
 
 coef(regfit.full, min(k.adjr2, k.cp, k.bic)) ### modelo con el menor numero de variables
@@ -684,7 +684,7 @@ mean.cv.errors <- apply(cv.errors, 2, mean)
 round(mean.cv.errors)
 
 options(repr.plot.width=10, repr.plot.height=6)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(mean.cv.errors, type = "b", xlab = "N° de variables", ylab = "MSE de validación cruzada")
 points(which.min(mean.cv.errors), min(mean.cv.errors), col = "red", cex = 2, pch = 20)
 
@@ -751,7 +751,7 @@ soft.th=function(lambda,x) ### funcion S(z)
     sign(x)*pmax(abs(x)-lambda,0)
 
 options(repr.plot.width=8, repr.plot.height=6)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 curve(soft.th(5,x),-10,10, main="soft.th(lambda,x)")
 segments(-5,-4,-5,4, lty=5, col="blue")
 segments(5,-4,5,4, lty=5, col="blue")
@@ -800,7 +800,7 @@ for (lambda in lambda.seq)
     coef.seq <- rbind(coef.seq, lasso(x.w, y.w, lambda)$beta) ### un renglon por cada lambda
 
 options(repr.plot.width=12, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(lambda.seq, coef.seq[, 1], xlim = c(0, 400), ylim = range(coef.seq),
      xlab = "lambda", ylab = "beta", main = "Coeficientes para cada lambda", type = "l", col = "white")
 for (j in 1:p)
@@ -940,7 +940,7 @@ sum(pred.pois < 0)
 table(bike$Hour[test][pred.ols < 0]) ### a que hora pasan
 
 options(repr.plot.width=8, repr.plot.height=7)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(pred.ols, pred.pois, col = "gray", xlab = "Predicción de mínimos cuadrados", ylab = "Predicción de Poisson")
 abline(0, 1, col = 2, lwd = 3)
 abline(v = 0, lty = 2)
@@ -961,7 +961,7 @@ round(cv.pois)
 which.min(cv.pois)
 
 options(repr.plot.width=8, repr.plot.height=6)
-par(bg = "white")
+par(mfrow = c(1, 1), bg = "white")
 plot(1:4, cv.pois, type = "b", xlab = "Grado del polinomio de la temperatura", ylab = "MSE de validación cruzada")
 points(which.min(cv.pois), min(cv.pois), col = "red", cex = 2, pch = 20)
 
